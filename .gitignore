@@ -1,0 +1,92 @@
+# Public repository whitelist.
+#
+# This folder contains a full local research archive. The public Git repository intentionally tracks
+# only the usable Open Closure package, learning material, concise positioning notes, selected
+# validation reports, and the few experiments needed to substantiate the public claims.
+
+# Ignore all files by default, but allow Git to traverse directories so selected files can be
+# unignored below.
+*
+!*/
+
+# Root repository files
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/REPOSITORY_SCOPE.md
+!/83_Real_Data_Trustability_Test_Scope.md
+!/84_Spurious_Shortcut_Robustness_PreReg.md
+!/86_Content_Admissibility_Detection_PreReg.md
+!/87_Synesyn_Closure_Router_Validation.md
+!/88b_Consolidated_Summary.md
+!/89_Open_Closure_Pivot.md
+!/90_Open_Closure_in_Latent_SEEDS.md
+
+# Usable package and learning material
+!closure_router/**
+!Learning_Open_Closure/**
+!fixtures/**
+
+# Selected experiments that support the public validation claims
+!experiments/README.md
+!experiments/bse_realdata_trustability_verdict/**
+!experiments/bse_realdata_shortcut_robustness/**
+!experiments/bse_content_admissibility_detection/**
+
+# Selected reports needed by the public docs
+!validation_reports/bse_realdata_trustability_verdict_report.md
+!validation_reports/bse_realdata_shortcut_robustness_report.md
+!validation_reports/bse_content_admissibility_detection_report.md
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local editor and OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Logs and scratch output
+*.log
+logs/
+tmp/
+temp/
+
+# Generated demo artifacts
+closure_router/synesyn_demo_out/
+
+# Large local model/data artifacts if added later
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npy
+*.npz
+data/raw/
+data/cache/

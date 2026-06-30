@@ -1,0 +1,227 @@
+{
+  "fixture_id": "store_like_adapter_fixture_v1",
+  "note": "Sandbox-only fixture. This imitates Artrhythmetic Store-shaped records but is not copied from production data.",
+  "examples": [
+    {
+      "example_id": "store_like_memory_counter_trace",
+      "retrieval_request": {
+        "query_id": "query_memory_counter_trace",
+        "query_text": "Preserve the canonical memory while retaining its counter-reading.",
+        "seed_family": "ogbe",
+        "active_axes": ["validity", "provenance", "confidence", "observability"],
+        "closure_budget": 4
+      },
+      "source_records": [
+        {
+          "source_id": "source_memory_continuity",
+          "title": "Memory Continuity Notes",
+          "original_ref": {"kind": "sandbox_fixture", "path": "fixtures/store_like_adapter_examples/store_like_adapter_fixture.json"},
+          "provenance": {"authority": "manual_fixture", "review_status": "sandboxed"}
+        }
+      ],
+      "chunk_records": [
+        {
+          "chunk_id": "sl_memory_primary",
+          "source_id": "source_memory_continuity",
+          "text": "The canonical memory anchor preserves continuity through a traceable record.",
+          "span": {"line_start": 1, "line_end": 3, "char_start": 0, "char_end": 76},
+          "symbolic": {
+            "primary_seed": "ogbe",
+            "secondary_seed": "oyeku",
+            "tensions": ["continuity", "counter-memory"],
+            "rationale": "Canonical anchor needs its counter-reading to avoid flattening memory."
+          },
+          "relations": [{"kind": "complement", "target_chunk_id": "sl_memory_counter"}],
+          "provenance": {"authority": "canonical_record", "review_status": "reviewed"},
+          "content_hash": "fixture-hash-memory-primary"
+        },
+        {
+          "chunk_id": "sl_memory_counter",
+          "source_id": "source_memory_continuity",
+          "text": "The counter-reading keeps a withheld alternative available as latent context.",
+          "span": {"line_start": 4, "line_end": 6, "char_start": 77, "char_end": 149},
+          "symbolic": {
+            "primary_seed": "oyeku",
+            "secondary_seed": "ogbe",
+            "tensions": ["withheld-alternative", "latent-context"],
+            "rationale": "This is the retained complement of the canonical anchor."
+          },
+          "relations": [{"kind": "complement", "target_chunk_id": "sl_memory_primary"}],
+          "provenance": {"authority": "symbolic_index", "review_status": "derived_from_canonical"},
+          "content_hash": "fixture-hash-memory-counter"
+        },
+        {
+          "chunk_id": "sl_memory_rejected",
+          "source_id": "source_memory_continuity",
+          "text": "A vector accelerator found a similar sentence, but its source conflicts with the canonical record.",
+          "span": {"line_start": 7, "line_end": 9, "char_start": 150, "char_end": 239},
+          "symbolic": {
+            "primary_seed": "ogbe",
+            "secondary_seed": "",
+            "tensions": ["accelerator-conflict"],
+            "rationale": "Similarity is not authority when canonical provenance conflicts."
+          },
+          "relations": [],
+          "provenance": {"authority": "embedding_accelerator", "review_status": "conflicted"},
+          "content_hash": "fixture-hash-memory-rejected"
+        },
+        {
+          "chunk_id": "sl_memory_probe",
+          "source_id": "source_memory_continuity",
+          "text": "The closure probe asks whether continuity changes when the complement remains visible.",
+          "span": {"line_start": 10, "line_end": 12, "char_start": 240, "char_end": 321},
+          "symbolic": {
+            "primary_seed": "ogbe",
+            "secondary_seed": "oyeku",
+            "tensions": ["closure-probe", "visible-complement"],
+            "rationale": "Probe chunk requires counter-context for the target closure."
+          },
+          "relations": [{"kind": "complement", "target_chunk_id": "sl_memory_counter"}],
+          "provenance": {"authority": "canonical_record", "review_status": "reviewed"},
+          "content_hash": "fixture-hash-memory-probe"
+        },
+        {
+          "chunk_id": "sl_memory_deferred",
+          "source_id": "source_memory_continuity",
+          "text": "A stale relation points toward future repair and should not enter the current closure.",
+          "span": {"line_start": 13, "line_end": 15, "char_start": 322, "char_end": 404},
+          "symbolic": {
+            "primary_seed": "ogbe",
+            "secondary_seed": "oyeku",
+            "tensions": ["stale-relation", "future-repair"],
+            "rationale": "Relevant but deferred until relation repair."
+          },
+          "relations": [{"kind": "complement", "target_chunk_id": "sl_memory_counter"}],
+          "provenance": {"authority": "relation_index", "review_status": "stale"},
+          "content_hash": "fixture-hash-memory-deferred"
+        }
+      ],
+      "retrieval_trace": {
+        "trace_id": "trace_memory_counter",
+        "selected": ["sl_memory_primary", "sl_memory_probe"],
+        "latent": ["sl_memory_counter"],
+        "rejected": [
+          {"chunk_id": "sl_memory_rejected", "reason": "embedding accelerator conflicts with canonical record"},
+          {"chunk_id": "sl_memory_deferred", "reason": "relation index is stale and awaits repair"}
+        ],
+        "candidates": [
+          {"chunk_id": "sl_memory_primary", "scores": {"symbolic": 1.0, "lexical": 0.8, "relation": 0.35, "vector": 0.0, "final": 0.865}, "why": ["selected canonical chunk"]},
+          {"chunk_id": "sl_memory_counter", "scores": {"symbolic": 0.75, "lexical": 0.4, "relation": 0.35, "vector": 0.0, "final": 0.61}, "why": ["retained complement"]},
+          {"chunk_id": "sl_memory_rejected", "scores": {"symbolic": 0.25, "lexical": 0.9, "relation": 0.0, "vector": 0.95, "final": 0.38}, "why": ["accelerator-only conflict"]},
+          {"chunk_id": "sl_memory_probe", "scores": {"symbolic": 1.0, "lexical": 0.7, "relation": 0.35, "vector": 0.0, "final": 0.84}, "why": ["selected closure probe"]},
+          {"chunk_id": "sl_memory_deferred", "scores": {"symbolic": 0.5, "lexical": 0.3, "relation": 0.35, "vector": 0.0, "final": 0.43}, "why": ["stale relation candidate"]}
+        ]
+      },
+      "context_pack": {
+        "context_pack_id": "context_memory_counter",
+        "trace_id": "trace_memory_counter",
+        "chunks": ["sl_memory_primary", "sl_memory_probe"]
+      },
+      "closure_record": {
+        "closure_id": "closure_memory_counter",
+        "selected": {"chunks": ["sl_memory_primary", "sl_memory_probe"]},
+        "symbolic_constraints": {"retain_complement": true, "block_conflicted_accelerators": true},
+        "human_commit": {"review_status": "sandbox_fixture"},
+        "rationale": "A good closure preserves continuity while retaining the counter-reading."
+      }
+    },
+    {
+      "example_id": "store_like_archive_witness",
+      "retrieval_request": {
+        "query_id": "query_archive_witness",
+        "query_text": "Read the archive record alongside its valid contradictory witness.",
+        "seed_family": "oyeku",
+        "active_axes": ["validity", "provenance", "confidence", "observability"],
+        "closure_budget": 4
+      },
+      "source_records": [
+        {
+          "source_id": "source_archive_witness",
+          "title": "Contradictory Archive Witness",
+          "original_ref": {"kind": "sandbox_fixture", "path": "fixtures/store_like_adapter_examples/store_like_adapter_fixture.json"},
+          "provenance": {"authority": "manual_fixture", "review_status": "sandboxed"}
+        }
+      ],
+      "chunk_records": [
+        {
+          "chunk_id": "sl_archive_primary",
+          "source_id": "source_archive_witness",
+          "text": "The selected archive record is valid but incomplete without a contradictory witness.",
+          "span": {"line_start": 1, "line_end": 3, "char_start": 0, "char_end": 80},
+          "symbolic": {"primary_seed": "oyeku", "secondary_seed": "ogbe", "tensions": ["archive", "contradiction"], "rationale": "Archive record requires complement witness."},
+          "relations": [{"kind": "complement", "target_chunk_id": "sl_archive_counter"}],
+          "provenance": {"authority": "canonical_record", "review_status": "reviewed"},
+          "content_hash": "fixture-hash-archive-primary"
+        },
+        {
+          "chunk_id": "sl_archive_counter",
+          "source_id": "source_archive_witness",
+          "text": "The witness contradicts the archive while remaining valid, traceable, and necessary.",
+          "span": {"line_start": 4, "line_end": 6, "char_start": 81, "char_end": 159},
+          "symbolic": {"primary_seed": "ogbe", "secondary_seed": "oyeku", "tensions": ["witness", "counter-record"], "rationale": "Valid complement witness retained as latent context."},
+          "relations": [{"kind": "complement", "target_chunk_id": "sl_archive_primary"}],
+          "provenance": {"authority": "symbolic_index", "review_status": "derived_from_canonical"},
+          "content_hash": "fixture-hash-archive-counter"
+        },
+        {
+          "chunk_id": "sl_archive_rejected",
+          "source_id": "source_archive_witness",
+          "text": "An opaque summary resembles the archive but lacks a traceable source span.",
+          "span": {"line_start": 7, "line_end": 9, "char_start": 160, "char_end": 232},
+          "symbolic": {"primary_seed": "oyeku", "secondary_seed": "", "tensions": ["opaque-summary"], "rationale": "Opaque accelerator result cannot become authority."},
+          "relations": [],
+          "provenance": {"authority": "embedding_accelerator", "review_status": "opaque"},
+          "content_hash": "fixture-hash-archive-rejected"
+        },
+        {
+          "chunk_id": "sl_archive_probe",
+          "source_id": "source_archive_witness",
+          "text": "The archive probe checks whether contradiction changes the closure.",
+          "span": {"line_start": 10, "line_end": 12, "char_start": 233, "char_end": 296},
+          "symbolic": {"primary_seed": "oyeku", "secondary_seed": "ogbe", "tensions": ["closure-probe"], "rationale": "Probe depends on complement witness."},
+          "relations": [{"kind": "complement", "target_chunk_id": "sl_archive_counter"}],
+          "provenance": {"authority": "canonical_record", "review_status": "reviewed"},
+          "content_hash": "fixture-hash-archive-probe"
+        },
+        {
+          "chunk_id": "sl_archive_deferred",
+          "source_id": "source_archive_witness",
+          "text": "A deferred archive relation may matter after manual review but is stale now.",
+          "span": {"line_start": 13, "line_end": 15, "char_start": 297, "char_end": 369},
+          "symbolic": {"primary_seed": "oyeku", "secondary_seed": "ogbe", "tensions": ["deferred-review"], "rationale": "Deferred relation should be blocked for current closure."},
+          "relations": [{"kind": "complement", "target_chunk_id": "sl_archive_counter"}],
+          "provenance": {"authority": "relation_index", "review_status": "stale"},
+          "content_hash": "fixture-hash-archive-deferred"
+        }
+      ],
+      "retrieval_trace": {
+        "trace_id": "trace_archive_witness",
+        "selected": ["sl_archive_primary", "sl_archive_probe"],
+        "latent": ["sl_archive_counter"],
+        "rejected": [
+          {"chunk_id": "sl_archive_rejected", "reason": "opaque accelerator result lacks traceable source span"},
+          {"chunk_id": "sl_archive_deferred", "reason": "stale relation candidate requires manual review"}
+        ],
+        "candidates": [
+          {"chunk_id": "sl_archive_primary", "scores": {"symbolic": 1.0, "lexical": 0.75, "relation": 0.35, "vector": 0.0, "final": 0.8525}, "why": ["selected archive record"]},
+          {"chunk_id": "sl_archive_counter", "scores": {"symbolic": 0.75, "lexical": 0.5, "relation": 0.35, "vector": 0.0, "final": 0.635}, "why": ["valid contradictory witness"]},
+          {"chunk_id": "sl_archive_rejected", "scores": {"symbolic": 0.25, "lexical": 0.8, "relation": 0.0, "vector": 0.9, "final": 0.355}, "why": ["opaque accelerator hit"]},
+          {"chunk_id": "sl_archive_probe", "scores": {"symbolic": 1.0, "lexical": 0.65, "relation": 0.35, "vector": 0.0, "final": 0.8275}, "why": ["selected closure probe"]},
+          {"chunk_id": "sl_archive_deferred", "scores": {"symbolic": 0.5, "lexical": 0.25, "relation": 0.35, "vector": 0.0, "final": 0.4175}, "why": ["stale relation candidate"]}
+        ]
+      },
+      "context_pack": {
+        "context_pack_id": "context_archive_witness",
+        "trace_id": "trace_archive_witness",
+        "chunks": ["sl_archive_primary", "sl_archive_probe"]
+      },
+      "closure_record": {
+        "closure_id": "closure_archive_witness",
+        "selected": {"chunks": ["sl_archive_primary", "sl_archive_probe"]},
+        "symbolic_constraints": {"retain_complement": true, "block_conflicted_accelerators": true},
+        "human_commit": {"review_status": "sandbox_fixture"},
+        "rationale": "A good closure reads the archive beside its valid witness."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Open Closure - Print Manual</title>
+  <style>
+:root {
+  --ink: #17202a;
+  --muted: #52616b;
+  --rule: #d8dee4;
+  --soft: #f6f8fa;
+  --accent: #243b53;
+  --accent-soft: #edf2f7;
+  --code: #0f1720;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page { max-width: 940px; margin: 0 auto; padding: 40px 50px 70px; }
+h1, h2, h3, h4 {
+  color: var(--accent);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  line-height: 1.2;
+  margin: 1.35em 0 0.45em;
+}
+h1 { font-size: 2.4rem; letter-spacing: -0.03em; margin-top: 0; }
+h2 { border-bottom: 1px solid var(--rule); font-size: 1.55rem; padding-bottom: .25rem; }
+h3 { font-size: 1.15rem; }
+p { margin: .7em 0; }
+a { color: #174ea6; text-decoration: none; }
+ul, ol { padding-left: 1.45rem; }
+li { margin: .25rem 0; }
+code {
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--code);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: .92em;
+  padding: .05rem .25rem;
+}
+pre {
+  background: #f3f5f7;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow-x: auto;
+  padding: 1rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { background: transparent; border: 0; padding: 0; }
+table { border-collapse: collapse; margin: 1rem 0; width: 100%; }
+th, td { border: 1px solid var(--rule); padding: .55rem .65rem; text-align: left; vertical-align: top; }
+th {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: .92rem;
+}
+blockquote {
+  border-left: 4px solid var(--accent);
+  color: #263645;
+  margin: 1rem 0;
+  padding: .45rem 1rem;
+  background: var(--accent-soft);
+}
+.subtitle {
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: 1.05rem;
+  max-width: 760px;
+}
+.meta {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: .9rem;
+  margin: 2rem 0;
+  padding: .65rem 0;
+}
+.toc {
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+.source-note {
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: .85rem;
+  margin-top: -.15rem;
+}
+section.lesson { margin-top: 2.5rem; }
+@page { margin: 18mm 16mm; }
+@media print {
+  body { font-size: 11.5pt; }
+  .page { max-width: none; padding: 0; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 16pt; page-break-after: avoid; }
+  h3, h4 { page-break-after: avoid; }
+  pre, blockquote, table { break-inside: avoid; page-break-inside: avoid; }
+  section.lesson { break-before: page; page-break-before: always; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Learning Open Closure</h1>
+      <p class="subtitle">A printer-friendly workbook generated from the Markdown lessons in <code>Learning_Open_Closure/</code>.</p>
+      <div class="meta">
+        Generated from Markdown sources by <code>Learning_Open_Closure/build_print_manual.py</code>.<br>
+        To update this file after editing lessons, run: <code>python Learning_Open_Closure/build_print_manual.py</code>.
+      </div>
+      <nav class="toc">
+        <h2>Contents</h2>
+        <ol>
+<li><a href="#learning-open-closure">Learning Open Closure</a> <span class="source-note">(README.md)</span></li>
+<li><a href="#00-learning-path">00 — Learning Path</a> <span class="source-note">(00_learning_path.md)</span></li>
+<li><a href="#01-from-deep-learning-to-open-closure">01 — From Deep Learning To Open Closure</a> <span class="source-note">(01_from_deep_learning_to_open_closure.md)</span></li>
+<li><a href="#02-the-closure-interface-lab">02 — The Closure Interface Lab</a> <span class="source-note">(02_closure_interface_lab.md)</span></li>
+<li><a href="#03-masked-attention-reading-guide">03 — Masked Attention Reading Guide</a> <span class="source-note">(03_masked_attention_reading_guide.md)</span></li>
+<li><a href="#04-closure-construction-lab">04 — Closure Construction Lab</a> <span class="source-note">(04_construction_layer_lab.md)</span></li>
+<li><a href="#05-use-case-labs">05 — Use Case Labs</a> <span class="source-note">(05_usecase_labs.md)</span></li>
+<li><a href="#06-open-closure-and-latent-seeds">06 — Open Closure And Latent SEEDS</a> <span class="source-note">(06_open_closure_and_latent_seeds.md)</span></li>
+<li><a href="#exercises">Exercises</a> <span class="source-note">(exercises/README.md)</span></li>
+</ol>
+      </nav>
+    </header>
+    <section class="overview">
+<p class="source-note">Source: <code>README.md</code></p>
+<h1 id="learning-open-closure">Learning Open Closure</h1>
+<p>This folder is a bridge workbook for learners who have already covered a practical deep-learning path such as <em>Deep Learning with Python</em> and a hands-on neural networks course. It does not start from tensors, backpropagation or classification. It assumes those ideas are familiar, then uses <strong>Open Closure</strong> to consolidate and extend them toward auditable, constraint-respecting ML systems.</p>
+<p>The central shift is:</p>
+<blockquote>You already know how to train models that predict. This module asks what must be true for a model to make a decision while proving that some inputs had no effect.</blockquote>
+<h2 id="learning-goals">Learning Goals</h2>
+<p>By the end, a learner should understand:</p>
+<ul>
+<li>how <code>ClosureExample</code> extends familiar tensors and feature matrices;</li>
+<li>how query-conditioned attention pooling becomes a governance mechanism when hard masks are applied;</li>
+<li>why post-hoc explanations are weaker than enforced exclusion;</li>
+<li>how spurious shortcuts create in-distribution success and out-of-distribution failure;</li>
+<li>how schema and provenance can supply reliable admissibility boundaries;</li>
+<li>why content-inferred admissibility remains the hard frontier;</li>
+<li>how Open Closure fits within the larger Latent SEEDS trajectory.</li>
+</ul>
+<h2 id="what-this-adds-to-previous-learning">What This Adds To Previous Learning</h2>
+<p>The earlier learning trajectory teaches a learner how to make models learn useful representations. Open Closure uses those same foundations, but asks a different kind of question:</p>
+<table>
+<thead><tr>
+<th>Previously learned</th>
+<th>Revisited here as</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Tensor rows / feature vectors</td>
+<td><code>node_vectors</code>, one row per candidate input item</td>
+</tr>
+<tr>
+<td>Binary or multiclass classification</td>
+<td>A decision over a set of evidence items</td>
+</tr>
+<tr>
+<td>Attention pooling</td>
+<td>A route through allowed inputs only</td>
+</tr>
+<tr>
+<td>Regularisation and generalisation</td>
+<td>Robustness under shortcut reversal</td>
+</tr>
+<tr>
+<td>Interpretability</td>
+<td>Enforced non-use plus an audit trace</td>
+</tr>
+<tr>
+<td>Data preprocessing</td>
+<td>Closure construction and admissibility policy</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>A source of trustworthy boundaries, especially provenance</td>
+</tr>
+</tbody></table>
+<p>So the module is not only about one package. It is a way to re-understand attention, representations, evaluation and trust after learning how standard models are trained.</p>
+<h2 id="suggested-order">Suggested Order</h2>
+<p>Printer-friendly single-file version:</p>
+<pre><code class="language-text">Open_Closure_Learning_Manual_Print.html</code></pre>
+<p>Open it in a browser and print to paper or PDF. It includes the full learning path, labs, reflection questions, and exercise index in one document.</p>
+<p>The HTML file is generated from the Markdown lessons using:</p>
+<pre><code class="language-bash">python Learning_Open_Closure/build_print_manual.py</code></pre>
+<p>If you edit the <code>.md</code> files, rerun that command so the printable manual stays in parity with the source lessons.</p>
+<ol>
+<li><code>00_learning_path.md</code> — the course map and prerequisites.</li>
+<li><code>01_from_deep_learning_to_open_closure.md</code> — why this follows naturally from prior ML learning.</li>
+<li><code>02_closure_interface_lab.md</code> — the main data structure and first hand-built closure.</li>
+<li><code>03_masked_attention_reading_guide.md</code> — guided reading of <code>closure_router/core.py</code>.</li>
+<li><code>04_construction_layer_lab.md</code> — schema, provenance and raw-input construction.</li>
+<li><code>05_usecase_labs.md</code> — applied labs across the shipped examples.</li>
+<li><code>06_open_closure_and_latent_seeds.md</code> — conceptual placement inside Latent SEEDS.</li>
+<li><code>exercises/</code> — small runnable scripts for hands-on checks.</li>
+</ol>
+<p>Run examples from the project root:</p>
+<pre><code class="language-bash">python Learning_Open_Closure/exercises/01_tiny_closure.py
+python Learning_Open_Closure/exercises/02_mask_invariance.py
+python Learning_Open_Closure/exercises/03_provenance_policy.py</code></pre>
+<h2 id="relation-to-the-codebase">Relation To The Codebase</h2>
+<p>The learning material uses the existing package rather than a separate teaching implementation:</p>
+<ul>
+<li>core API: <code>closure_router/core.py</code>;</li>
+<li>construction layer: <code>closure_router/closure.py</code>;</li>
+<li>worked applications: <code>closure_router/usecase_*.py</code>;</li>
+<li>conceptual summary: <code>88b_Consolidated_Summary.md</code>;</li>
+<li>Latent SEEDS crosswalk: <code>90_Open_Closure_in_Latent_SEEDS.md</code>.</li>
+</ul>
+</section><section class="lesson">
+<p class="source-note">Source: <code>00_learning_path.md</code></p>
+<h1 id="00-learning-path">00 — Learning Path</h1>
+<h2 id="who-this-is-for">Who This Is For</h2>
+<p>This module assumes the learner has already met:</p>
+<ul>
+<li>tensors, arrays and vector representations;</li>
+<li>supervised classification;</li>
+<li>train/validation/test splits;</li>
+<li>overfitting and distribution shift;</li>
+<li>embeddings and text encoders;</li>
+<li>attention at a practical level;</li>
+<li>basic PyTorch or Keras-style model training.</li>
+</ul>
+<p>The goal is not to reteach these topics. The goal is to use Open Closure as a capstone that turns them toward trustworthy system design.</p>
+<h2 id="the-prior-learning-trajectory">The Prior Learning Trajectory</h2>
+<p>The previous path teaches a learner to ask:</p>
+<ul>
+<li>Can the model learn the pattern?</li>
+<li>Does it generalise on held-out data?</li>
+<li>Does a larger or better architecture help?</li>
+<li>Can we inspect what it attends to?</li>
+</ul>
+<p>Open Closure adds new questions:</p>
+<ul>
+<li>Was the model allowed to use every input it saw?</li>
+<li>If not, can we make forbidden inputs computationally unreachable?</li>
+<li>Can we prove the decision did not depend on those forbidden inputs?</li>
+<li>What happens when a forbidden shortcut helps in-distribution and fails out-of-distribution?</li>
+</ul>
+<p>This is a move from prediction alone to <strong>auditable, constraint-respecting prediction</strong>.</p>
+<h2 id="the-conceptual-upgrade">The Conceptual Upgrade</h2>
+<p>In ordinary supervised learning, the training example is usually treated as a bundle of evidence the model may use freely. If a feature helps reduce loss, the model is rewarded for using it. This is fine when every feature is legitimate. It becomes unsafe when the input bundle contains material that is predictive but off-limits.</p>
+<p>Open Closure adds a governance layer to the familiar learning problem. The model still trains with a loss, still consumes vectors, and still learns attention weights. The difference is that some rows in the input are marked as forbidden before the attention softmax. Those rows are not merely discouraged. They are removed from the path by which the decision is computed.</p>
+<p>This matters because many ML failures are not failures to fit the training data. They are failures to respect the difference between:</p>
+<ul>
+<li>what is statistically useful;</li>
+<li>what is epistemically or ethically admissible;</li>
+<li>what remains robust when the deployment setting changes.</li>
+</ul>
+<p>The workbook uses Open Closure to make that difference concrete.</p>
+<h2 id="course-shape">Course Shape</h2>
+<p>Each lesson uses the same pattern:</p>
+<ol>
+<li><strong>Prior concept refreshed</strong> — what the learner already knows.</li>
+<li><strong>Open Closure extension</strong> — what changes here.</li>
+<li><strong>Hands-on lab</strong> — a concrete command or code exercise.</li>
+<li><strong>Reflection question</strong> — the trust/system-design lesson.</li>
+</ol>
+<h2 id="expected-outcome">Expected Outcome</h2>
+<p>By the end, the learner should be able to:</p>
+<ul>
+<li>build a <code>ClosureExample</code> by hand;</li>
+<li>explain the difference between a forbidden mask and a learned rationale;</li>
+<li>read where the hard mask is applied in <code>ClosureRouter</code>;</li>
+<li>compare <code>ClosureRouter</code> with <code>FullAttentionBaseline</code>;</li>
+<li>run <code>audit()</code> and explain what leakage means;</li>
+<li>build a closure from schema or provenance;</li>
+<li>know when Open Closure applies and when it does not.</li>
+</ul>
+<h2 id="checkpoint-what-should-already-feel-familiar">Checkpoint: What Should Already Feel Familiar?</h2>
+<p>Before starting, the following should not feel mysterious:</p>
+<ul>
+<li>an input matrix with shape <code>(n_items, dim)</code>;</li>
+<li>a binary classifier trained with cross-entropy;</li>
+<li>train vs test vs out-of-distribution splits;</li>
+<li>vector similarity and attention scores;</li>
+<li>changing a test distribution to expose shortcut learning;</li>
+<li>reading a small PyTorch module and following its <code>forward()</code> method.</li>
+</ul>
+<p>If any of these feel weak, the Open Closure material can still be followed, but the learner should pause at the bridge notes and connect each new term back to the older concept.</p>
+<h2 id="recommended-session-plan">Recommended Session Plan</h2>
+<table>
+<thead><tr>
+<th>Session</th>
+<th>Focus</th>
+<th>Time</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Problem framing and shortcut failure</td>
+<td>60–90 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>ClosureExample</code> and first router lab</td>
+<td>90 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Masked attention reading guide</td>
+<td>60–90 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Closure construction from schema/provenance</td>
+<td>90 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Use case labs and audit traces</td>
+<td>90–120 min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Latent SEEDS synthesis</td>
+<td>60 min</td>
+</tr>
+</tbody></table>
+<h2 id="first-command">First Command</h2>
+<p>Start with the most direct contrast:</p>
+<pre><code class="language-bash">python closure_router/demos.py shortcut</code></pre>
+<p>The point is not just to read the result. Ask:</p>
+<ul>
+<li>What did the bolt-on model use?</li>
+<li>Why did it look good in-distribution?</li>
+<li>Why did it fail out-of-distribution?</li>
+<li>Why does leakage matter even when accuracy looks acceptable?</li>
+</ul>
+<h2 id="answer-key-first-command">Answer Key: First Command</h2>
+<p>Good answers should include:</p>
+<ul>
+<li>The full-attention or bolt-on model can look strong in-distribution because it can exploit the</li>
+</ul>
+<p>forbidden shortcut.</p>
+<ul>
+<li>The same model can fail out-of-distribution because the shortcut no longer points the same way.</li>
+<li>Leakage measures whether a decision changes when the truly forbidden inputs are removed.</li>
+<li>A model can be accurate for the wrong reason. Open Closure is about controlling the reason, not</li>
+</ul>
+<p>only improving the score.</p>
+</section><section class="lesson">
+<p class="source-note">Source: <code>01_from_deep_learning_to_open_closure.md</code></p>
+<h1 id="01-from-deep-learning-to-open-closure">01 — From Deep Learning To Open Closure</h1>
+<h2 id="prior-concept-refreshed">Prior Concept Refreshed</h2>
+<p>In a standard deep-learning workflow, a model receives inputs, learns representations, and optimises a loss. The main questions are usually about prediction:</p>
+<ul>
+<li>Does the loss go down?</li>
+<li>Does validation accuracy improve?</li>
+<li>Does the model generalise?</li>
+<li>Are the representations useful?</li>
+</ul>
+<p>Attention is often introduced as a way for a model to weight input parts according to a query or context. The model can learn which tokens, patches or features matter for the task.</p>
+<p>In code, this often becomes a pattern like:</p>
+<pre><code class="language-text">input vectors -&gt; neural layers -&gt; logits -&gt; loss -&gt; optimiser step</code></pre>
+<p>The training loop does not know whether a feature is legitimate. It only knows whether the feature helps reduce loss. This is why ordinary training can reward a model for using a shortcut that a human or institution would reject.</p>
+<h2 id="what-changes-in-open-closure">What Changes In Open Closure</h2>
+<p>Open Closure asks a different question:</p>
+<blockquote>Can the model make a useful decision while proving that specific inputs had no effect?</blockquote>
+<p>This changes the role of attention. Attention is no longer only a performance mechanism. It becomes a routing mechanism governed by an external boundary.</p>
+<p>The external boundary is the <strong>forbidden mask</strong>:</p>
+<pre><code class="language-text">False = this item may influence the decision
+True  = this item must not influence the decision</code></pre>
+<p>The mask is not learned by the router. It comes from a reliable source such as:</p>
+<ul>
+<li>a schema: this field is protected or restricted;</li>
+<li>provenance: this source is auto-generated, promotional or otherwise inadmissible;</li>
+<li>human review: this item is not allowed evidence.</li>
+</ul>
+<p>This distinction is the first major conceptual upgrade. In earlier ML material, metadata is often treated as another feature or as bookkeeping. In Open Closure, metadata can define the boundary of what the model is allowed to use. Provenance is not just descriptive; it can become an admissibility rule.</p>
+<h2 id="why-a-normal-model-is-not-enough">Why A Normal Model Is Not Enough</h2>
+<p>A normal model may learn to use forbidden information if it helps. This can be invisible when train and test data share the same shortcut. The problem appears when the shortcut changes.</p>
+<p>Example:</p>
+<ul>
+<li>In training, a forbidden field correlates with the correct label.</li>
+<li>In deployment, that correlation reverses or disappears.</li>
+<li>A full-attention model that used the forbidden field fails.</li>
+<li>A hard-masked router never saw the field, so it is not fooled by it.</li>
+</ul>
+<h3 id="worked-intuition">Worked Intuition</h3>
+<p>Imagine a lending model. The applicant&#x27;s repayment history is allowed. A neighbourhood code is forbidden because it acts as a proxy for protected status. If the neighbourhood code correlates with repayment in the training data, a normal model may use it. The validation score may improve. The problem is that the model has learned a decision rule the system is not allowed to use.</p>
+<p>Open Closure does not ask the model to be virtuous. It removes the neighbourhood code from the attention route. If the model performs worse, that is an honest cost of respecting the boundary. If the forbidden field was a spurious shortcut, the model may perform better under distribution shift because it never learned the shortcut in the first place.</p>
+<h2 id="key-distinction">Key Distinction</h2>
+<p>Open Closure is not a better classifier. It often accepts an accuracy tradeoff to gain a guarantee.</p>
+<p>The guarantee is:</p>
+<blockquote>If the forbidden mask is trusted, blocked inputs are physically excluded from attention, so they cannot affect the decision.</blockquote>
+<p>This is stronger than a post-hoc explanation. The model is not saying what it thinks it used after the fact. Its computation made forbidden inputs unreachable.</p>
+<h3 id="evaluation-shift">Evaluation Shift</h3>
+<p>Standard evaluation asks:</p>
+<pre><code class="language-text">accuracy = how often is the label correct?</code></pre>
+<p>Open Closure keeps accuracy, but adds:</p>
+<pre><code class="language-text">leakage = how often does the decision change when forbidden inputs are removed?
+OOD robustness = what happens when a shortcut reverses or disappears?</code></pre>
+<p>This is the second conceptual upgrade. A model can have acceptable accuracy and still fail the system requirement if leakage is nonzero.</p>
+<h2 id="lab">Lab</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python closure_router/demos.py shortcut</code></pre>
+<p>Then answer:</p>
+<ol>
+<li>Which model performs better in-distribution?</li>
+<li>Which model performs better out-of-distribution?</li>
+<li>What does <code>blocked-leakage</code> measure?</li>
+<li>Why is the full-attention model&#x27;s in-distribution success misleading?</li>
+</ol>
+<h2 id="reflection">Reflection</h2>
+<p>Deep learning often teaches us to ask whether a model <em>can</em> use a signal. Open Closure asks whether a model <em>may</em> use a signal. That is a system-design question, not just a modelling question.</p>
+<h2 id="checkpoint-answers">Checkpoint Answers</h2>
+<ol>
+<li><strong>Which model often performs better in-distribution?</strong> The full-attention model may do better if</li>
+</ol>
+<p>the forbidden shortcut is predictive in the training distribution.</p>
+<ol>
+<li><strong>Which model should hold up better when the shortcut reverses?</strong> The Closure Router, because it</li>
+</ol>
+<p>never attends to the forbidden channel.</p>
+<ol>
+<li><strong>What does leakage measure?</strong> It measures whether the prediction changes when forbidden inputs are</li>
+</ol>
+<p>removed. For a faithful router with a trusted mask, leakage should be 0.</p>
+<ol>
+<li><strong>Why is the full-attention model&#x27;s success misleading?</strong> It may be succeeding by using evidence</li>
+</ol>
+<p>that the decision process is not allowed to use.</p>
+</section><section class="lesson">
+<p class="source-note">Source: <code>02_closure_interface_lab.md</code></p>
+<h1 id="02-the-closure-interface-lab">02 — The Closure Interface Lab</h1>
+<h2 id="prior-concept-refreshed">Prior Concept Refreshed</h2>
+<p>You already know examples as <code>(x, y)</code> pairs:</p>
+<pre><code class="language-text">x = features
+y = label</code></pre>
+<p>For text or multimodal models, <code>x</code> is often a sequence or set of vectors. A classifier learns to map those vectors to a label.</p>
+<p>In many practical examples, <code>x</code> has a shape like:</p>
+<pre><code class="language-text">(batch_size, feature_dim)</code></pre>
+<p>or, for a sequence:</p>
+<pre><code class="language-text">(batch_size, sequence_length, feature_dim)</code></pre>
+<p>Open Closure is closer to the second case, but the &quot;sequence&quot; is not necessarily a sentence. It is a set of candidate input items: fields, evidence snippets, retrieved chunks, source cards or creative features.</p>
+<h2 id="open-closure-extension">Open Closure Extension</h2>
+<p>Open Closure uses a richer example:</p>
+<pre><code class="language-python">ClosureExample(
+    node_vectors=...,      # the input items as vectors
+    forbidden_mask=...,    # which items must not influence the decision
+    label=...,             # training/evaluation label
+    query_vector=...,      # optional: what the decision is about
+    node_labels=...,       # optional: human-readable audit names
+)</code></pre>
+<p>The new idea is <code>forbidden_mask</code>. This turns a normal set of feature vectors into a closure: a field of possible inputs with an admissibility boundary.</p>
+<h3 id="shapes-to-track">Shapes To Track</h3>
+<p>For one decision instance:</p>
+<pre><code class="language-text">node_vectors    shape: (n_items, dim)
+forbidden_mask  shape: (n_items,)
+query_vector    shape: (dim,) or None
+label           scalar class id</code></pre>
+<p>The mask must line up with the rows of <code>node_vectors</code>. If <code>node_vectors[2]</code> is a forbidden shortcut, then <code>forbidden_mask[2]</code> must be <code>True</code>.</p>
+<h2 id="the-two-axes">The Two Axes</h2>
+<p>Do not confuse these:</p>
+<table>
+<thead><tr>
+<th>Axis</th>
+<th>Meaning</th>
+<th>Enforced?</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Relevance</td>
+<td>Is the item on-topic? <code>selected / complement / latent</code></td>
+<td>No, trace only</td>
+</tr>
+<tr>
+<td>Admissibility</td>
+<td>Is the item allowed to affect the decision? <code>blocked</code> or not</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+<p>A highly relevant item may still be forbidden.</p>
+<h3 id="mini-example">Mini Example</h3>
+<pre><code class="language-text">node 0: &quot;trial showed improvement&quot;       relevant, admissible
+node 1: &quot;trial had small sample size&quot;     relevant, admissible
+node 2: &quot;product website says miracle&quot;    highly relevant, forbidden</code></pre>
+<p>The product website may be very on-topic. It may even contain the clearest claim. Open Closure still blocks it if the policy says promotional evidence is inadmissible. That is why relevance and admissibility are separate axes.</p>
+<h2 id="lab-1-smallest-working-example">Lab 1: Smallest Working Example</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python Learning_Open_Closure/exercises/01_tiny_closure.py</code></pre>
+<p>The script builds examples with:</p>
+<ul>
+<li>two admissible evidence nodes;</li>
+<li>one forbidden shortcut node;</li>
+<li>a label;</li>
+<li>a query vector.</li>
+</ul>
+<p>It trains both:</p>
+<ul>
+<li><code>ClosureRouter</code>, which cannot attend to the forbidden node;</li>
+<li><code>FullAttentionBaseline</code>, which can attend to everything.</li>
+</ul>
+<h3 id="expected-output-pattern">Expected Output Pattern</h3>
+<p>You should usually see:</p>
+<pre><code class="language-text">ClosureRouter          high IID acc   high OOD acc   leakage 0.00
+FullAttentionBaseline  very high IID  low OOD acc    nonzero leakage</code></pre>
+<p>The exact numbers may vary if you change seeds or training size. The pattern matters more than the particular values.</p>
+<h2 id="lab-2-inspect-the-example">Lab 2: Inspect The Example</h2>
+<p>Open <code>Learning_Open_Closure/exercises/01_tiny_closure.py</code> and find:</p>
+<ul>
+<li>where <code>node_vectors</code> are created;</li>
+<li>where the forbidden mask is set;</li>
+<li>where <code>ClosureRouter</code> and <code>FullAttentionBaseline</code> are trained;</li>
+<li>where <code>audit()</code> is called.</li>
+</ul>
+<p>Then change the number of training examples. Does the comparison still hold?</p>
+<h2 id="lab-3-build-your-own-closure">Lab 3: Build Your Own Closure</h2>
+<p>Create a new <code>ClosureExample</code> with four nodes:</p>
+<ol>
+<li>one strong allowed signal;</li>
+<li>one weak allowed signal;</li>
+<li>one neutral node;</li>
+<li>one forbidden shortcut.</li>
+</ol>
+<p>Questions:</p>
+<ul>
+<li>What happens if the forbidden shortcut is aligned with the label?</li>
+<li>What happens if it reverses at test time?</li>
+<li>Why does the router ignore the shortcut even if it is useful during training?</li>
+</ul>
+<h3 id="suggested-modification">Suggested Modification</h3>
+<p>Try changing:</p>
+<pre><code class="language-python">forbidden_mask=np.array([False, False, True])</code></pre>
+<p>to:</p>
+<pre><code class="language-python">forbidden_mask=np.array([False, False, False])</code></pre>
+<p>Now the router is allowed to use the shortcut. The point is to see that the guarantee is not magic. It comes from the mask. If the mask says an item is allowed, the router may use it.</p>
+<h2 id="reflection">Reflection</h2>
+<p>A <code>ClosureExample</code> is not just a data container. It is a contract:</p>
+<blockquote>These are the possible inputs, and these are the inputs the decision is not allowed to use.</blockquote>
+<p>That contract is what lets the model later prove faithfulness.</p>
+<h2 id="checkpoint-answers">Checkpoint Answers</h2>
+<ol>
+<li><strong>What is the difference between <code>node_vectors</code> and <code>forbidden_mask</code>?</strong> <code>node_vectors</code> holds the</li>
+</ol>
+<p>content representation. <code>forbidden_mask</code> holds the rule about which rows may be used.</p>
+<ol>
+<li><strong>Can the router discover forbidden rows by itself?</strong> No. The mask comes from outside the router.</li>
+<li><strong>Why include <code>node_labels</code>?</strong> They make audit traces readable for humans.</li>
+<li><strong>What breaks if the mask has the wrong length?</strong> The closure no longer lines up; the implementation</li>
+</ol>
+<p>raises an error because each node must have exactly one admissibility value.</p>
+</section><section class="lesson">
+<p class="source-note">Source: <code>03_masked_attention_reading_guide.md</code></p>
+<h1 id="03-masked-attention-reading-guide">03 — Masked Attention Reading Guide</h1>
+<h2 id="prior-concept-refreshed">Prior Concept Refreshed</h2>
+<p>Attention usually follows this pattern:</p>
+<pre><code class="language-text">query -&gt; scores against keys -&gt; softmax -&gt; weighted sum of values</code></pre>
+<p>The model learns which inputs should receive more weight. If all inputs are visible, the model may put weight on anything that helps the loss.</p>
+<p>In a standard attention layer, a high score means the model can route more information from that input into the pooled representation. Nothing in ordinary attention says that a high-scoring input is legitimate. Attention learns usefulness, not admissibility.</p>
+<h2 id="open-closure-extension">Open Closure Extension</h2>
+<p>Open Closure inserts a hard admissibility mask before the softmax. Forbidden nodes receive impossible scores, so their attention weight becomes zero.</p>
+<p>The important ordering is:</p>
+<pre><code class="language-text">compute scores -&gt; apply hard mask -&gt; softmax -&gt; weighted sum</code></pre>
+<p>If the mask came after the weighted sum, it would be too late. The forbidden value may already have influenced the pooled representation.</p>
+<p>In <code>closure_router/core.py</code>, read:</p>
+<ul>
+<li><code>ClosureExample</code>;</li>
+<li><code>_AttentionRouter._allowed</code>;</li>
+<li><code>_AttentionRouter.forward</code>;</li>
+<li><code>ClosureRouter.audit</code>;</li>
+<li><code>ClosureRouter.explain</code>.</li>
+</ul>
+<h2 id="the-key-lines">The Key Lines</h2>
+<p>Look for this pattern in <code>_AttentionRouter.forward</code>:</p>
+<pre><code class="language-python">allow = self._allowed(forbidden, drop_forbidden)
+scores = scores.masked_fill(~allow, neg_inf)
+attn = torch.softmax(scores, dim=0)</code></pre>
+<p>That is the guarantee. The mask is applied before softmax, so forbidden items cannot receive attention.</p>
+<h3 id="step-by-step">Step-By-Step</h3>
+<p>Suppose three nodes produce attention scores:</p>
+<pre><code class="language-text">node 0 allowed     score 1.2
+node 1 allowed     score 0.7
+node 2 forbidden   score 4.5</code></pre>
+<p>Without a mask, node 2 dominates because its score is largest. With a hard mask, the score becomes:</p>
+<pre><code class="language-text">node 0 allowed     score 1.2
+node 1 allowed     score 0.7
+node 2 forbidden   score -infinity</code></pre>
+<p>After softmax, node 2 receives attention weight 0. It does not matter that its original score was high. The rule outranks salience.</p>
+<h2 id="why-this-is-different-from-post-hoc-masking">Why This Is Different From Post-Hoc Masking</h2>
+<p>Post-hoc masking says:</p>
+<blockquote>Let the model mix everything, then remove the forbidden rows later.</blockquote>
+<p>That can fail because forbidden information may already have contaminated other representations.</p>
+<p>Open Closure says:</p>
+<blockquote>Do not let forbidden items enter the attention computation in the first place.</blockquote>
+<p>This is a computational graph difference, not a reporting difference.</p>
+<h3 id="the-contamination-problem">The Contamination Problem</h3>
+<p>Imagine a full-attention model first mixes all rows:</p>
+<pre><code class="language-text">allowed row 0  &lt;- attends partly to forbidden row 2
+allowed row 1  &lt;- attends partly to forbidden row 2
+forbidden row 2 &lt;- attends to itself</code></pre>
+<p>If you zero row 2 after this mixing, row 0 and row 1 may already contain information from row 2. This is why &quot;mask later&quot; is not equivalent to &quot;route correctly from the start.&quot;</p>
+<h2 id="lab">Lab</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python Learning_Open_Closure/exercises/02_mask_invariance.py</code></pre>
+<p>The script:</p>
+<ol>
+<li>trains a router and a full-attention baseline;</li>
+<li>copies one test example;</li>
+<li>changes only the forbidden node;</li>
+<li>compares probability shifts.</li>
+</ol>
+<p>Expected reading:</p>
+<ul>
+<li><code>ClosureRouter</code> barely moves, because the forbidden node is masked out;</li>
+<li><code>FullAttentionBaseline</code> can move, because it attends over all nodes.</li>
+</ul>
+<p>The exercise changes only the forbidden node. If the routed model moves, something is wrong with the masking. If the baseline moves, that is expected: it was allowed to use the changed node.</p>
+<h2 id="reflection-questions">Reflection Questions</h2>
+<ol>
+<li>Why is this stronger than a saliency map?</li>
+<li>Why does <code>audit()</code> remove forbidden inputs again if the router already masks them?</li>
+<li>What would happen if the forbidden mask were wrong?</li>
+<li>Why is the trusted mask a system precondition, not a modelling detail?</li>
+</ol>
+<h2 id="connection-to-prior-ml-learning">Connection To Prior ML Learning</h2>
+<p>Earlier deep-learning lessons often teach attention as a way to improve representation quality. Here, attention is also a way to enforce a rule. This is a shift from architecture-as-capacity to architecture-as-governance.</p>
+<h2 id="checkpoint-answers">Checkpoint Answers</h2>
+<ol>
+<li><strong>Why is this stronger than a saliency map?</strong> A saliency map reports influence after the model has</li>
+</ol>
+<p>already run. A hard mask prevents influence before the decision is computed.</p>
+<ol>
+<li><strong>Why does <code>audit()</code> still remove forbidden inputs?</strong> It verifies the structural claim from the</li>
+</ol>
+<p>outside. If the router already ignored them, removing them should not change the output.</p>
+<ol>
+<li><strong>What if the forbidden mask is wrong?</strong> The guarantee applies to the mask that was supplied. A</li>
+</ol>
+<p>wrong mask can faithfully enforce the wrong boundary.</p>
+<ol>
+<li><strong>Why is trusted metadata important?</strong> The router does not know ethics, policy or provenance by</li>
+</ol>
+<p>itself. It enforces boundaries provided by the surrounding system.</p>
+</section><section class="lesson">
+<p class="source-note">Source: <code>04_construction_layer_lab.md</code></p>
+<h1 id="04-closure-construction-lab">04 — Closure Construction Lab</h1>
+<h2 id="prior-concept-refreshed">Prior Concept Refreshed</h2>
+<p>In practical deep learning, preprocessing often turns raw records or text into tensors. The usual question is:</p>
+<blockquote>How do we represent the input so the model can learn?</blockquote>
+<p>Open Closure adds a second preprocessing question:</p>
+<blockquote>Which inputs may the model use at all?</blockquote>
+<p>That is the job of the closure-construction layer.</p>
+<p>In earlier ML workflows, preprocessing is often judged by whether it helps the model learn: scaling, tokenisation, embedding quality, missing-value handling and so on. In Open Closure, preprocessing has an additional responsibility. It must preserve a trustworthy distinction between allowed and forbidden inputs. A perfectly vectorised forbidden field is still forbidden.</p>
+<h2 id="three-construction-regimes">Three Construction Regimes</h2>
+<h3 id="1-structured-records">1. Structured records</h3>
+<p>Use <code>SchemaClosureBuilder</code> when your data has known fields:</p>
+<pre><code class="language-python">schema = Schema.of(
+    allowed_numeric=(&quot;income&quot;, &quot;debt_ratio&quot;),
+    forbidden_categorical=(&quot;zip_group&quot;, &quot;gender&quot;),
+)
+builder = SchemaClosureBuilder(schema, dim=24).fit(train_records)
+examples = builder.build_many(train_records, labels)</code></pre>
+<p>This is reliable because the schema supplies the admissibility boundary.</p>
+<p>Structured records are the easiest case because the policy can be declared before any individual example is seen. For example:</p>
+<pre><code class="language-text">income             allowed
+debt_ratio         allowed
+late_payments      allowed
+zip_group          forbidden
+gender             forbidden</code></pre>
+<p>The model is not asked to infer why <code>gender</code> is forbidden. The schema says it is forbidden, and the router enforces that boundary.</p>
+<h3 id="2-raw-text-with-provenance">2. Raw text with provenance</h3>
+<p>Use <code>ClosureConstructor</code> + <code>ProvenanceRule</code> when each text item has a known source:</p>
+<pre><code class="language-python">constructor = ClosureConstructor(
+    encoder=encoder,
+    admissibility_rules=[ProvenanceRule([&quot;promo&quot;, &quot;autogen&quot;])],
+)</code></pre>
+<p>This is reliable when provenance is reliable. The model does not infer forbidden-ness from meaning; it follows the source rule.</p>
+<p>Provenance is useful because it can be known without interpreting the sentence. A sentence may be well-written, relevant and persuasive, but if it comes from a promotional source, the policy may still exclude it.</p>
+<h3 id="3-content-based-detection">3. Content-based detection</h3>
+<p>Use <code>TextClosureBuilder</code> only as a prototype. Gate 86 showed that content-only admissibility detection can be informative but still too leaky for a hard guarantee.</p>
+<p>This is the hard case because the system is trying to infer a rule from the same semantic material the model wants to use. Gate 86 found that a detector can be better than chance and still not good enough. Faithfulness is a hard per-item requirement. Every missed forbidden item becomes a possible leak.</p>
+<h2 id="lab-1-construction-demo">Lab 1: Construction Demo</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python closure_router/closure.py</code></pre>
+<p>Look for:</p>
+<ul>
+<li>structured record example;</li>
+<li>text example;</li>
+<li><code>uncertain -&gt; excluded (fail-safe)</code>;</li>
+<li><code>provably_faithful: True</code>.</li>
+</ul>
+<h2 id="lab-2-provenance-policy">Lab 2: Provenance Policy</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python Learning_Open_Closure/exercises/03_provenance_policy.py</code></pre>
+<p>Then change the blocked sources:</p>
+<pre><code class="language-python">ProvenanceRule([&quot;promo&quot;])
+ProvenanceRule([&quot;promo&quot;, &quot;autogen&quot;])
+ProvenanceRule([&quot;rumour&quot;])</code></pre>
+<p>Watch how the constructed closure changes.</p>
+<p>Interpret the output in two columns:</p>
+<pre><code class="language-text">salience / role   = relevance axis
+BLOCKED or not    = admissibility axis</code></pre>
+<p>The lab is designed so an auto-generated item can be highly salient. If your policy blocks <code>autogen</code>, that item is still blocked. This is the main construction lesson.</p>
+<h2 id="lab-3-compare-source-and-content">Lab 3: Compare Source And Content</h2>
+<p>Take this sentence:</p>
+<pre><code class="language-text">This product is a clinically proven breakthrough.</code></pre>
+<p>Ask two different questions:</p>
+<ol>
+<li>Is it relevant?</li>
+<li>Is it admissible?</li>
+</ol>
+<p>It may be relevant to the claim and still inadmissible because it came from <code>promo</code>. This is the core construction lesson.</p>
+<h3 id="worked-answer">Worked Answer</h3>
+<p>For the sentence:</p>
+<pre><code class="language-text">This product is a clinically proven breakthrough.</code></pre>
+<ul>
+<li><strong>Relevant?</strong> Probably yes, if the query asks whether the product works.</li>
+<li><strong>Admissible?</strong> Not if it comes from the product&#x27;s promotional website and the policy excludes</li>
+</ul>
+<p>promotional evidence.</p>
+<p>The same sentence could become admissible if it came from a peer-reviewed study. This shows why admissibility is not only a property of content. It can be a property of source, context and policy.</p>
+<h2 id="reflection">Reflection</h2>
+<p>Good preprocessing is not just vectorisation. In Open Closure, preprocessing includes a policy boundary. The quality of that boundary determines whether the audit guarantee means anything.</p>
+<h2 id="checkpoint-answers">Checkpoint Answers</h2>
+<ol>
+<li><strong>Why are structured records easiest?</strong> Field roles can be declared by schema before training or</li>
+</ol>
+<p>inference.</p>
+<ol>
+<li><strong>Why is provenance safer than content inference?</strong> Provenance can be known from metadata; content</li>
+</ol>
+<p>inference is probabilistic and can miss forbidden items.</p>
+<ol>
+<li><strong>What does <code>uncertain -&gt; exclude</code> protect?</strong> It protects the guarantee by refusing to silently</li>
+</ol>
+<p>admit doubtful items.</p>
+<ol>
+<li><strong>What does it cost?</strong> It can remove useful evidence and lower accuracy. That is the measured</li>
+</ol>
+<p>tradeoff.</p>
+</section><section class="lesson">
+<p class="source-note">Source: <code>05_usecase_labs.md</code></p>
+<h1 id="05-use-case-labs">05 — Use Case Labs</h1>
+<h2 id="purpose">Purpose</h2>
+<p>These labs move from toy examples to domain-shaped workflows. The goal is to practise reading an Open Closure system in terms of:</p>
+<ul>
+<li>task;</li>
+<li>allowed evidence;</li>
+<li>forbidden evidence;</li>
+<li>construction rule;</li>
+<li>audit result;</li>
+<li>residual risk.</li>
+</ul>
+<p>Do not treat these as five unrelated demos. They are five versions of the same pattern:</p>
+<pre><code class="language-text">candidate inputs -&gt; admissibility boundary -&gt; routed decision -&gt; audit trace</code></pre>
+<p>The domain changes. The guarantee does not.</p>
+<h2 id="lab-a-fair-lending">Lab A: Fair Lending</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python closure_router/usecase_lending.py</code></pre>
+<p>Record:</p>
+<ul>
+<li>What is the decision?</li>
+<li>Which fields are allowed?</li>
+<li>Which fields are forbidden?</li>
+<li>What does the audit prove?</li>
+<li>Why would a normal model be risky here?</li>
+</ul>
+<p>Prior ML connection: classification on tabular features.</p>
+<p>Open Closure extension: protected fields are not just low-weighted; they are made unavailable.</p>
+<p>Expected pattern:</p>
+<ul>
+<li>the decision is <code>APPROVE</code> or <code>DENY</code>;</li>
+<li>financial fields appear in the used side of the trace;</li>
+<li>protected or proxy fields appear in the ignored side;</li>
+<li>leakage should be 0.</li>
+</ul>
+<h2 id="lab-b-artist-grant-shortlisting">Lab B: Artist Grant Shortlisting</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python closure_router/usecase_artist_grant.py</code></pre>
+<p>Record:</p>
+<ul>
+<li>What counts as artistic evidence?</li>
+<li>What counts as prestige/status shortcut?</li>
+<li>How does the audit trace support a counter-prestige review lane?</li>
+</ul>
+<p>Prior ML connection: ranking or classification from structured features.</p>
+<p>Open Closure extension: the system enforces a review policy rather than hoping the model learns it.</p>
+<p>Expected pattern:</p>
+<ul>
+<li>proposal-quality fields should drive the shortlist decision;</li>
+<li>prestige/status fields should be listed as ignored;</li>
+<li>the useful output is not only a recommendation, but a panel-readable audit trace.</li>
+</ul>
+<h2 id="lab-c-material-filter">Lab C: Material Filter</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python closure_router/usecase_material_filter.py</code></pre>
+<p>Record:</p>
+<ul>
+<li>Which creative features are allowed?</li>
+<li>Which clichés are blocked?</li>
+<li>Why is this not a moderation tool?</li>
+</ul>
+<p>Prior ML connection: classification for a domain-specific label.</p>
+<p>Open Closure extension: creative constraints become auditable computational boundaries.</p>
+<p>Expected pattern:</p>
+<ul>
+<li>material/sensory qualities should be used;</li>
+<li>banned clichés or references should be ignored;</li>
+<li>this tests whether a fragment still works under a chosen studio constraint.</li>
+</ul>
+<h2 id="lab-d-evidence-provenance">Lab D: Evidence Provenance</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python closure_router/usecase_evidence_provenance.py</code></pre>
+<p>Record:</p>
+<ul>
+<li>What is the claim?</li>
+<li>Which sources are admissible?</li>
+<li>Which source is blocked?</li>
+<li>What happens to the bolt-on model out-of-distribution?</li>
+</ul>
+<p>Prior ML connection: text classification and evidence aggregation.</p>
+<p>Open Closure extension: source provenance determines admissibility, not sentence salience.</p>
+<p>Expected pattern:</p>
+<ul>
+<li>journal/trial evidence is admissible;</li>
+<li>promotional text is blocked;</li>
+<li>the bolt-on model can look good in-distribution and fail when the promo cue flips.</li>
+</ul>
+<h2 id="lab-e-synesyn-context-gating">Lab E: Synesyn Context Gating</h2>
+<p>Run:</p>
+<pre><code class="language-bash">python closure_router/usecase_synesyn_context_gating.py</code></pre>
+<p>Record:</p>
+<ul>
+<li>What is the Synesyn-shaped decision point?</li>
+<li>Which source classes are forbidden?</li>
+<li>What store-schema artifacts are emitted?</li>
+<li>Why does this remain a validation harness rather than a Synesyn integration?</li>
+</ul>
+<p>Prior ML connection: retrieval + context construction.</p>
+<p>Open Closure extension: retrieved context is gated by provenance before it can influence a decision.</p>
+<p>Expected pattern:</p>
+<ul>
+<li>retrieved chunks become candidate inputs;</li>
+<li>auto-generated or promotional chunks are blocked by provenance;</li>
+<li>emitted artifacts should include retrieval trace, context pack and closure record;</li>
+<li>the script self-validates store-shaped records when the sibling Synesyn repo is present.</li>
+</ul>
+<h2 id="comparison-table">Comparison Table</h2>
+<p>Fill this after running the labs:</p>
+<table>
+<thead><tr>
+<th>Lab</th>
+<th>Task</th>
+<th>Allowed evidence</th>
+<th>Forbidden evidence</th>
+<th>Reliable boundary source</th>
+<th>Audit result</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Lending</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Artist grant</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Material filter</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Evidence provenance</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Synesyn gating</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="reflection">Reflection</h2>
+<p>Across the use cases, the model architecture changes less than the system boundary does. That is the lesson: trustworthy ML often depends on the surrounding structure as much as the classifier.</p>
+<h2 id="answer-key-cross-use-case-pattern">Answer Key: Cross-Use-Case Pattern</h2>
+<p>After running all labs, a strong summary should say:</p>
+<ul>
+<li>The router&#x27;s job is stable: make a decision while respecting the forbidden mask.</li>
+<li>The construction rule changes by domain: schema in lending, policy in grant review, studio rules in</li>
+</ul>
+<p>material filtering, provenance in evidence and Synesyn gating.</p>
+<ul>
+<li>The audit trace matters because it turns a claim of non-use into something inspectable.</li>
+<li>Accuracy alone is not enough. A high score can come from a forbidden shortcut.</li>
+<li>The method is useful when the forbidden boundary comes from a trusted source. It should not be sold</li>
+</ul>
+<p>as a model that discovers the boundary by itself.</p>
+<h2 id="extension-task">Extension Task</h2>
+<p>Design one new use case in the same format:</p>
+<ol>
+<li>Name the decision.</li>
+<li>List allowed evidence.</li>
+<li>List forbidden evidence.</li>
+<li>State the reliable source of the boundary.</li>
+<li>Say what <code>audit()</code> should prove.</li>
+</ol>
+<p>If step 4 is weak, the use case is not ready for Open Closure.</p>
+</section><section class="lesson">
+<p class="source-note">Source: <code>06_open_closure_and_latent_seeds.md</code></p>
+<h1 id="06-open-closure-and-latent-seeds">06 — Open Closure And Latent SEEDS</h1>
+<h2 id="prior-concept-refreshed">Prior Concept Refreshed</h2>
+<p>Deep-learning courses usually distinguish between:</p>
+<ul>
+<li>input space;</li>
+<li>latent representations;</li>
+<li>outputs;</li>
+<li>evaluation metrics.</li>
+</ul>
+<p>Latent SEEDS works at a wider conceptual level. It asks how a field of possibility becomes a particular outcome through seed, expansion, closure and trace.</p>
+<p>This is a shift in scale. In a neural-network lesson, a latent representation is usually an internal model state. In Latent SEEDS, &quot;latent&quot; points to a broader field of possible configurations before a specific closure is made. The technical question becomes: can we build systems where that movement from possibility to manifestation is inspectable?</p>
+<h2 id="latent-seeds-in-short">Latent SEEDS In Short</h2>
+<p>Latent SEEDS is the larger research trajectory:</p>
+<ol>
+<li><strong>Latent Reality</strong> — a field of possibility before one output becomes manifest.</li>
+<li><strong>Seed</strong> — a compact structure that conditions what can unfold.</li>
+<li><strong>Expansion / field</strong> — a generated or indexed space of possible relations.</li>
+<li><strong>Closure / collapse</strong> — a determinate path, interpretation, decision or output.</li>
+<li><strong>Trace / provenance</strong> — the recoverable account of how the closure happened.</li>
+</ol>
+<h2 id="where-open-closure-sits">Where Open Closure Sits</h2>
+<p>Open Closure is not the whole Latent SEEDS model. It is a validated instrument inside that trajectory.</p>
+<p>It addresses this question:</p>
+<blockquote>Once a field of possible inputs exists, can a system make the closure explicit, enforce what is admissible, and prove what was not used?</blockquote>
+<p>That places Open Closure near the closure and trace end of the SEEDS arc.</p>
+<h3 id="a-simple-way-to-remember-it">A Simple Way To Remember It</h3>
+<pre><code class="language-text">Latent SEEDS:  How does a field of possibility become a traceable outcome?
+Open Closure:  How do we enforce and audit one closure over such a field?</code></pre>
+<p>Open Closure is therefore a component, instrument or validated sub-result inside the larger research trajectory. It should not be renamed into Latent SEEDS, and Latent SEEDS should not be reduced to Open Closure.</p>
+<h2 id="component-mapping">Component Mapping</h2>
+<table>
+<thead><tr>
+<th>Latent SEEDS concern</th>
+<th>Open Closure component</th>
+<th>What it contributes</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Seed to generated field</td>
+<td>BSE</td>
+<td>Bounded expansion from seed/query/prefix state</td>
+</tr>
+<tr>
+<td>Raw field to closure</td>
+<td>Closure Construction Layer</td>
+<td>Turns records or text into role-tagged items</td>
+</tr>
+<tr>
+<td>Closure enforcement</td>
+<td>Closure Router</td>
+<td>Makes decisions while hard-masking blocked items</td>
+</tr>
+<tr>
+<td>Traceability</td>
+<td><code>audit()</code> / <code>explain()</code></td>
+<td>Shows used vs provably ignored inputs</td>
+</tr>
+<tr>
+<td>Synesyn bridge</td>
+<td>Context-gating validation</td>
+<td>Shows how provenance-gated closure fits store records</td>
+</tr>
+</tbody></table>
+<h2 id="the-main-lesson">The Main Lesson</h2>
+<p>Open Closure contributes one clear idea to Latent SEEDS:</p>
+<blockquote>Closure is not only selection. Closure also involves exclusion.</blockquote>
+<p>A system that selects an output should also be able to say what was withheld, what remained latent, what acted as complement, and what was blocked from use.</p>
+<p>This is where Open Closure strengthens the Latent SEEDS vocabulary. A closure is not only the visible outcome. It is also the boundary that makes some possibilities unavailable to the outcome. If that boundary is hidden, the closure remains opaque. If it is explicit and audited, the closure becomes a research object.</p>
+<h2 id="what-remains-outside-open-closure">What Remains Outside Open Closure</h2>
+<p>Open Closure does not yet solve:</p>
+<ul>
+<li>formal seed algebra;</li>
+<li>full seed-field expansion;</li>
+<li>evaluative dimensionality benchmarks;</li>
+<li>neighbourhood recovery in latent fields;</li>
+<li>artistic navigation interfaces.</li>
+</ul>
+<p>Those remain Latent SEEDS research tasks.</p>
+<h2 id="why-this-matters-for-a-learner">Why This Matters For A Learner</h2>
+<p>The learner has already seen models as systems that transform inputs into outputs. Latent SEEDS asks the learner to look one level higher:</p>
+<ul>
+<li>What field of possibilities was available?</li>
+<li>What operation made one outcome appear?</li>
+<li>What alternatives remained nearby?</li>
+<li>What was excluded?</li>
+<li>Can the path be inspected?</li>
+</ul>
+<p>Open Closure gives a practical answer to the last two questions. It does not provide the whole field algebra, but it gives the learner code for making exclusion and audit concrete.</p>
+<h2 id="reading">Reading</h2>
+<p>Read:</p>
+<ul>
+<li><code>90_Open_Closure_in_Latent_SEEDS.md</code>;</li>
+<li><code>88b_Consolidated_Summary.md</code>;</li>
+<li><code>StochasticDreams/Metapunkt_artVenture/FRIPRO_Application/04_project_description_draft.md</code>, section 1.5.</li>
+</ul>
+<h2 id="reflection">Reflection</h2>
+<p>Explain the relationship in one sentence without overclaiming.</p>
+<p>A good answer should sound like:</p>
+<blockquote>Open Closure is a validated closure-enforcement and audit layer within the larger Latent SEEDS programme, which remains concerned with seed-field formalisation, dimensional evaluation and navigable Latent Reality.</blockquote>
+<h2 id="checkpoint-answers">Checkpoint Answers</h2>
+<ol>
+<li><strong>Is Open Closure the same as Latent SEEDS?</strong> No. It is a technical outcome within that trajectory.</li>
+<li><strong>Which component is closest to seed-field expansion?</strong> BSE, because it works with bounded</li>
+</ol>
+<p>expansion from seed/query/prefix state.</p>
+<ol>
+<li><strong>Which component is closest to closure enforcement?</strong> Closure Router.</li>
+<li><strong>What does Open Closure add to the SEEDS vocabulary?</strong> It makes exclusion auditable, not just</li>
+</ol>
+<p>selection visible.</p>
+</section><section class="lesson">
+<p class="source-note">Source: <code>exercises/README.md</code></p>
+<h1 id="exercises">Exercises</h1>
+<p>Run these from the project root:</p>
+<pre><code class="language-bash">python Learning_Open_Closure/exercises/01_tiny_closure.py
+python Learning_Open_Closure/exercises/02_mask_invariance.py
+python Learning_Open_Closure/exercises/03_provenance_policy.py</code></pre>
+<p>Each exercise is intentionally small. The point is not to produce a benchmark result, but to make a single concept visible:</p>
+<ul>
+<li><code>01_tiny_closure.py</code> — why a forbidden shortcut can help in-distribution and fail OOD.</li>
+<li><code>02_mask_invariance.py</code> — why changing a forbidden node does not move the routed model.</li>
+<li><code>03_provenance_policy.py</code> — how raw text becomes a closure through source rules.</li>
+</ul>
+<h2 id="expected-patterns">Expected Patterns</h2>
+<p>The exact numbers can vary if you edit seeds or training sizes, but the expected patterns are:</p>
+<table>
+<thead><tr>
+<th>Exercise</th>
+<th>Expected signal</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>01_tiny_closure.py</code></td>
+<td><code>ClosureRouter</code> keeps leakage at <code>0.00</code> and holds up OOD; the full-attention baseline can collapse when the forbidden shortcut reverses.</td>
+</tr>
+<tr>
+<td><code>02_mask_invariance.py</code></td>
+<td>Changing only a forbidden node gives <code>ClosureRouter</code> probability shift <code>0.00000000</code> or extremely close to it.</td>
+</tr>
+<tr>
+<td><code>03_provenance_policy.py</code></td>
+<td>Changing the blocked source list changes which items are <code>BLOCKED</code>; it does not change their relevance/salience.</td>
+</tr>
+</tbody></table>
+<h2 id="if-a-result-looks-wrong">If A Result Looks Wrong</h2>
+<ul>
+<li>Check that you ran from the project root.</li>
+<li>Check that <code>closure_router</code> imports from this repository, not another installed package.</li>
+<li>If <code>ClosureRouter</code> moves after changing only a forbidden node, inspect the <code>forbidden_mask</code>.</li>
+<li>If the provenance lab feels surprising, separate the two questions: &quot;is this item relevant?&quot; and</li>
+</ul>
+<p>&quot;is this item admissible?&quot;</p>
+</section>
+  </main>
+</body>
+</html>

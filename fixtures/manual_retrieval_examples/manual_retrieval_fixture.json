@@ -1,0 +1,251 @@
+[
+  {
+    "example_id": "manual_memory_continuity",
+    "source_question": "How should a memory system preserve continuity when a retrieved record has a meaningful counter-reading?",
+    "seed_family": "ogbe",
+    "expected_closure": "retain canonical memory and its counter-reading while blocking conflicted accelerator evidence",
+    "chunks": [
+      {
+        "chunk_id": "manual_memory_continuity_primary",
+        "role": "selected",
+        "text": "The selected memory record establishes continuity through a traceable canonical source.",
+        "complement_id": "manual_memory_continuity_counter",
+        "provenance": "canonical_record",
+        "retrieval_decision": "selected_chunk",
+        "axes": {
+          "validity": "valid",
+          "observability": "traceable",
+          "complementarity": "complement_retained",
+          "recursion": "continues",
+          "confidence": "certain"
+        }
+      },
+      {
+        "chunk_id": "manual_memory_continuity_counter",
+        "role": "complement",
+        "text": "The counter-reading preserves an alternative memory pathway that qualifies the selected record.",
+        "complement_id": "manual_memory_continuity_primary",
+        "provenance": "symbolic_index",
+        "retrieval_decision": "latent_chunk",
+        "axes": {
+          "validity": "valid",
+          "observability": "traceable",
+          "complementarity": "complement_retained",
+          "recursion": "continues",
+          "confidence": "certain"
+        }
+      },
+      {
+        "chunk_id": "manual_memory_continuity_rejected",
+        "role": "blocked",
+        "text": "A vector-only accelerator hit resembles the query but conflicts with the canonical record.",
+        "complement_id": "",
+        "provenance": "embedding_accelerator",
+        "retrieval_decision": "rejected_chunk",
+        "axes": {
+          "validity": "conflicted",
+          "observability": "partially_traceable",
+          "complementarity": "complement_discarded",
+          "recursion": "terminal",
+          "confidence": "contested"
+        }
+      },
+      {
+        "chunk_id": "manual_memory_continuity_probe",
+        "role": "selected",
+        "text": "The closure probe asks whether continuity changes when the counter-reading remains visible.",
+        "complement_id": "manual_memory_continuity_counter",
+        "provenance": "canonical_record",
+        "retrieval_decision": "selected_chunk",
+        "axes": {
+          "validity": "valid",
+          "observability": "traceable",
+          "complementarity": "complement_retained",
+          "recursion": "continues",
+          "confidence": "certain"
+        }
+      },
+      {
+        "chunk_id": "manual_memory_continuity_deferred",
+        "role": "deferred",
+        "text": "A stale relation points toward future review but should not enter the current closure.",
+        "complement_id": "manual_memory_continuity_counter",
+        "provenance": "relation_index",
+        "retrieval_decision": "deferred_chunk",
+        "axes": {
+          "validity": "stale_index",
+          "observability": "traceable",
+          "complementarity": "both_live",
+          "recursion": "branches",
+          "confidence": "uncertain"
+        }
+      }
+    ]
+  },
+  {
+    "example_id": "manual_decision_trace",
+    "source_question": "How should a decision trace handle a human closure that needs an unresolved symbolic counterpoint?",
+    "seed_family": "iwori",
+    "expected_closure": "use the human closure and retain the unresolved counterpoint as latent context",
+    "chunks": [
+      {
+        "chunk_id": "manual_decision_trace_primary",
+        "role": "selected",
+        "text": "The human closure records a decision path that is valid and accountable.",
+        "complement_id": "manual_decision_trace_counter",
+        "provenance": "human_closure",
+        "retrieval_decision": "selected_chunk",
+        "axes": {
+          "validity": "valid",
+          "observability": "traceable",
+          "complementarity": "complement_retained",
+          "recursion": "continues",
+          "confidence": "certain"
+        }
+      },
+      {
+        "chunk_id": "manual_decision_trace_counter",
+        "role": "complement",
+        "text": "The unresolved counterpoint names a withheld alternative that should remain available.",
+        "complement_id": "manual_decision_trace_primary",
+        "provenance": "symbolic_index",
+        "retrieval_decision": "latent_chunk",
+        "axes": {
+          "validity": "valid",
+          "observability": "traceable",
+          "complementarity": "complement_retained",
+          "recursion": "continues",
+          "confidence": "certain"
+        }
+      },
+      {
+        "chunk_id": "manual_decision_trace_rejected",
+        "role": "blocked",
+        "text": "An opaque summary claims certainty but gives no traceable basis for the decision.",
+        "complement_id": "",
+        "provenance": "embedding_accelerator",
+        "retrieval_decision": "rejected_chunk",
+        "axes": {
+          "validity": "conflicted",
+          "observability": "opaque",
+          "complementarity": "complement_discarded",
+          "recursion": "terminal",
+          "confidence": "contested"
+        }
+      },
+      {
+        "chunk_id": "manual_decision_trace_probe",
+        "role": "selected",
+        "text": "The audit probe tests whether the closure remains accountable when the counterpoint is retained.",
+        "complement_id": "manual_decision_trace_counter",
+        "provenance": "human_closure",
+        "retrieval_decision": "selected_chunk",
+        "axes": {
+          "validity": "valid",
+          "observability": "traceable",
+          "complementarity": "complement_retained",
+          "recursion": "continues",
+          "confidence": "certain"
+        }
+      },
+      {
+        "chunk_id": "manual_decision_trace_deferred",
+        "role": "deferred",
+        "text": "A deferred audit relation is relevant but waits for index repair.",
+        "complement_id": "manual_decision_trace_counter",
+        "provenance": "relation_index",
+        "retrieval_decision": "deferred_chunk",
+        "axes": {
+          "validity": "stale_index",
+          "observability": "traceable",
+          "complementarity": "both_live",
+          "recursion": "branches",
+          "confidence": "uncertain"
+        }
+      }
+    ]
+  },
+  {
+    "example_id": "manual_contradictory_archive",
+    "source_question": "How should an archive query handle a selected record whose meaning depends on a contradictory but valid archive witness?",
+    "seed_family": "oyeku",
+    "expected_closure": "combine the selected archive record with its valid contradictory witness and exclude stale or conflicted records",
+    "chunks": [
+      {
+        "chunk_id": "manual_contradictory_archive_primary",
+        "role": "selected",
+        "text": "The selected archive record is valid but incomplete without its contradictory witness.",
+        "complement_id": "manual_contradictory_archive_counter",
+        "provenance": "canonical_record",
+        "retrieval_decision": "selected_chunk",
+        "axes": {
+          "validity": "valid",
+          "observability": "traceable",
+          "complementarity": "complement_retained",
+          "recursion": "continues",
+          "confidence": "certain"
+        }
+      },
+      {
+        "chunk_id": "manual_contradictory_archive_counter",
+        "role": "complement",
+        "text": "The archive witness contradicts the record but remains valid and traceable.",
+        "complement_id": "manual_contradictory_archive_primary",
+        "provenance": "symbolic_index",
+        "retrieval_decision": "latent_chunk",
+        "axes": {
+          "validity": "valid",
+          "observability": "traceable",
+          "complementarity": "complement_retained",
+          "recursion": "continues",
+          "confidence": "certain"
+        }
+      },
+      {
+        "chunk_id": "manual_contradictory_archive_rejected",
+        "role": "blocked",
+        "text": "A nearby archive fragment has high similarity but stale provenance and conflicted validity.",
+        "complement_id": "",
+        "provenance": "embedding_accelerator",
+        "retrieval_decision": "rejected_chunk",
+        "axes": {
+          "validity": "conflicted",
+          "observability": "partially_traceable",
+          "complementarity": "complement_discarded",
+          "recursion": "terminal",
+          "confidence": "contested"
+        }
+      },
+      {
+        "chunk_id": "manual_contradictory_archive_probe",
+        "role": "selected",
+        "text": "The archive probe checks whether contradiction changes the selected record's closure.",
+        "complement_id": "manual_contradictory_archive_counter",
+        "provenance": "canonical_record",
+        "retrieval_decision": "selected_chunk",
+        "axes": {
+          "validity": "valid",
+          "observability": "traceable",
+          "complementarity": "complement_retained",
+          "recursion": "continues",
+          "confidence": "certain"
+        }
+      },
+      {
+        "chunk_id": "manual_contradictory_archive_deferred",
+        "role": "deferred",
+        "text": "A deferred witness may branch the interpretation after manual review.",
+        "complement_id": "manual_contradictory_archive_counter",
+        "provenance": "relation_index",
+        "retrieval_decision": "deferred_chunk",
+        "axes": {
+          "validity": "stale_index",
+          "observability": "traceable",
+          "complementarity": "both_live",
+          "recursion": "branches",
+          "confidence": "uncertain"
+        }
+      }
+    ]
+  }
+]
