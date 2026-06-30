@@ -2,11 +2,12 @@
 
 **Open Closure** is a small research prototype and learning package for constructing, enforcing, and auditing explicit closures.
 
-The project began as the **Artrhythmetic Neural Attention (ANA)** research line. That earlier line did not earn the strong claim that it had produced a novel neural architecture. The work that did survive scrutiny is narrower and more useful:
+Open Closure takes up Hilary Lawson's reference in the preface to his book 'Closure' to how his account of how humans enact closures; "has the potential to have practical application, not least perhaps in aiding our attempts to build an intelligent machine" as a direct invitation to engineers and AI researchers to use closure theory as a guide for designing systems that enact closure in the way human cognition does. 
+
+The project began as a line of enquiry into the development of bespoke neural architecture formed around the concept of closure, amongst other research motivations. The earlier exploration of that trajectory did not however yield a novel neural architecture. The work that did survive scrutiny is narrower, but useful nonetheless and has emerged as what has now been named as Open Closure:
 
 > Build decisions and generations over explicit, inspectable closures, enforce what must not be used, and audit the result.
 
-This repository root should now be read as **Open Closure**, not as a live ANA/ANN architecture claim.
 
 ## What It Contains
 
@@ -92,7 +93,7 @@ python Learning_Open_Closure/build_print_manual.py
 
 ## Relation To Latent SEEDS
 
-Open Closure is a technical outcome inside the larger **Latent SEEDS** trajectory. Latent SEEDS asks how latent possibility can be seeded, expanded, navigated, collapsed, and traced. Open Closure addresses one validated part of that arc: once a field of possible inputs exists, make the closure explicit, enforce admissibility, and prove what a decision or generation did not use.
+Open Closure is a technical outcome inside the larger **Latent SEEDS** research trajectory. Latent SEEDS asks how latent possibility can be seeded, expanded, navigated, collapsed, and traced. Open Closure addresses one validated part of that arc: once a field of possible inputs exists, make the closure explicit, enforce admissibility, and prove what a decision or generation did not use.
 
 It is not the whole Latent SEEDS model. It is an instrument for trustworthy closure.
 

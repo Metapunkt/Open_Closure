@@ -4,11 +4,6 @@
 larger **Latent SEEDS** research trajectory, without claiming that Open Closure is the whole Latent
 SEEDS programme.
 
-Cross-reference in the Latent SEEDS project directory:
-
-- `../StochasticDreams/Metapunkt_artVenture/FRIPRO_Application/03_project_names.md`
-- `../StochasticDreams/Metapunkt_artVenture/FRIPRO_Application/04_project_description_draft.md`
-
 ---
 
 ## Short position
@@ -62,7 +57,7 @@ nothing, so leakage is zero.
 
 ## Component mapping
 
-| Latent SEEDS concern | Open Closure / ANA-line artifact | Relationship |
+| Latent SEEDS concern | Open Closure | Relationship |
 | --- | --- | --- |
 | Seed to generated field | **BSE** | Bounded generation from seed/query/prefix state; closest to SEEDS expansion logic |
 | Raw material to closure | **Closure Construction Layer** | Builds role-tagged closures from schemas, provenance-tagged text, or prototype text classifiers |
@@ -93,9 +88,7 @@ admissibility gate. Open Closure can sit between retrieval and context-pack cons
 provenance as the reliable signal for what must be blocked. This is a direct bridge between the
 Latent SEEDS concern with traceable closure and a working Synesyn data model.
 
-## Recommended wording
-
-Use this formulation in external-facing material:
+## Succinct description
 
 > **Open Closure is a technical outcome of the Latent SEEDS trajectory.** Latent SEEDS asks how latent
 > possibility can be seeded, expanded, navigated and traced through closure. Open Closure addresses

@@ -1,9 +1,8 @@
 # 88b — Consolidated summary (plain-language)
 
-**Status:** Companion to `88_ANN_Consolidated_Summary.md`, updated after the Note 89 naming pivot to
-**Open Closure**. Same content, written to be easy to understand: what we built, what makes it unique,
-what it is useful for, how to use it, the components, and whether they are used separately or
-together. No new claims.
+**Status:** Subsequent to the naming pivot to
+**Open Closure**. Salient notes on what was built, what makes it unique,
+what it is useful for, how to use it, the components, and whether they are used separately or together. 
 
 ---
 
@@ -156,12 +155,3 @@ model.predict(ex)
 model.audit([ex, ...])    # -> leakage_rate: 0.0, provably_faithful: True
 model.explain(ex)         # -> used_inputs / provably_ignored_inputs
 ```
-
-## Where to read more
-
-- Fullest written version with the evidence behind each claim: `88_ANN_Consolidated_Summary.md`.
-- Developer-facing entry point: `closure_router/README.md`.
-- Former system framing: `85_ANN_System_Positioning.md`; current naming pivot:
-  `89_Open_Closure_Pivot.md`; Latent SEEDS crosswalk:
-  `90_Open_Closure_in_Latent_SEEDS.md`; frontier test: `86_...PreReg.md`; Synesyn validation:
-  `87_Synesyn_Closure_Router_Validation.md`.

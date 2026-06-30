@@ -13,13 +13,10 @@
 !/.gitattributes
 !/.gitignore
 !/README.md
-!/REPOSITORY_SCOPE.md
 !/83_Real_Data_Trustability_Test_Scope.md
 !/84_Spurious_Shortcut_Robustness_PreReg.md
 !/86_Content_Admissibility_Detection_PreReg.md
-!/87_Synesyn_Closure_Router_Validation.md
 !/88b_Consolidated_Summary.md
-!/89_Open_Closure_Pivot.md
 !/90_Open_Closure_in_Latent_SEEDS.md
 
 # Usable package and learning material
